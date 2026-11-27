@@ -1,0 +1,138 @@
+-- ============================================================================
+-- BASE DE DATOS: PLATAFORMA DE CURSOS CON PROGRESO Y CERTIFICADOS
+-- MOTOR: PostgreSQL
+-- ============================================================================
+/*
+-- 1. TIPOS ENUMERADOS (Restricción de valores válidos)
+CREATE TYPE role_enum AS ENUM ('ALUMNO', 'INSTRUCTOR', 'ADMIN');
+CREATE TYPE lesson_type_enum AS ENUM ('VIDEO', 'TEXTO', 'QUIZ');
+CREATE TYPE payment_status_enum AS ENUM ('PENDIENTE', 'PAGADO', 'FALLIDO');
+
+-- 2. MÓDULO DE IDENTIDAD Y ROLES
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password TEXT NOT NULL,
+    role role_enum NOT NULL DEFAULT 'ALUMNO',
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 3. MÓDULO DE CATÁLOGO DE CURSOS
+CREATE TABLE courses (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    description TEXT NOT NULL,
+    price NUMERIC(10, 2) NOT NULL DEFAULT 0.00 CHECK (price >= 0),
+    thumbnail_url TEXT,
+    published BOOLEAN NOT NULL DEFAULT FALSE,
+    instructor_id INTEGER NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE modules (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    "order" INTEGER NOT NULL CHECK ("order" > 0),
+    course_id INTEGER NOT NULL REFERENCES courses(id) ON DELETE CASCADE
+);
+
+CREATE TABLE lessons (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    type lesson_type_enum NOT NULL,
+    content TEXT NOT NULL,
+    "order" INTEGER NOT NULL CHECK ("order" > 0),
+    module_id INTEGER NOT NULL REFERENCES modules(id) ON DELETE CASCADE
+);
+
+-- 4. MÓDULO DE EVALUACIONES (QUIZZES)
+CREATE TABLE quizzes (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    passing_score INTEGER NOT NULL DEFAULT 70 CHECK (passing_score BETWEEN 0 AND 100),
+    lesson_id INTEGER NOT NULL UNIQUE REFERENCES lessons(id) ON DELETE CASCADE
+);
+
+CREATE TABLE questions (
+    id SERIAL PRIMARY KEY,
+    text TEXT NOT NULL,
+    quiz_id INTEGER NOT NULL REFERENCES quizzes(id) ON DELETE CASCADE
+);
+
+CREATE TABLE options (
+    id SERIAL PRIMARY KEY,
+    text TEXT NOT NULL,
+    is_correct BOOLEAN NOT NULL DEFAULT FALSE,
+    question_id INTEGER NOT NULL REFERENCES questions(id) ON DELETE CASCADE
+);
+
+CREATE TABLE quiz_attempts (
+    id SERIAL PRIMARY KEY,
+    score NUMERIC(5, 2) NOT NULL CHECK (score BETWEEN 0 AND 100),
+    passed BOOLEAN NOT NULL,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    quiz_id INTEGER NOT NULL REFERENCES quizzes(id) ON DELETE CASCADE,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 5. MÓDULO DE PAGOS, INSCRIPCIONES Y PROGRESO
+CREATE TABLE payments (
+    id SERIAL PRIMARY KEY,
+    amount NUMERIC(10, 2) NOT NULL CHECK (amount >= 0),
+    status payment_status_enum NOT NULL DEFAULT 'PENDIENTE',
+    payment_method VARCHAR(50) NOT NULL DEFAULT 'SIMULADO',
+    transaction_ref VARCHAR(100) NOT NULL UNIQUE,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+    course_id INTEGER NOT NULL REFERENCES courses(id) ON DELETE RESTRICT,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE enrollments (
+    id SERIAL PRIMARY KEY,
+    progress NUMERIC(5, 2) NOT NULL DEFAULT 0.00 CHECK (progress BETWEEN 0 AND 100),
+    completed BOOLEAN NOT NULL DEFAULT FALSE,
+    completed_at TIMESTAMP,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    course_id INTEGER NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
+    payment_id INTEGER UNIQUE REFERENCES payments(id) ON DELETE SET NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (user_id, course_id)
+);
+
+CREATE TABLE lesson_progress (
+    id SERIAL PRIMARY KEY,
+    completed BOOLEAN NOT NULL DEFAULT TRUE,
+    completed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    enrollment_id INTEGER NOT NULL REFERENCES enrollments(id) ON DELETE CASCADE,
+    lesson_id INTEGER NOT NULL REFERENCES lessons(id) ON DELETE CASCADE,
+    UNIQUE (enrollment_id, lesson_id)
+);
+
+-- 6. MÓDULO DE CERTIFICADOS Y VERIFICACIÓN PÚBLICA
+CREATE TABLE certificates (
+    id SERIAL PRIMARY KEY,
+    code VARCHAR(50) NOT NULL UNIQUE,
+    pdf_url TEXT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+    course_id INTEGER NOT NULL REFERENCES courses(id) ON DELETE RESTRICT,
+    issued_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (user_id, course_id)
+);
+
+-- 7. ÍNDICES DE RENDIMIENTO PARA CONSULTAS Y PANELES
+CREATE INDEX idx_courses_instructor ON courses(instructor_id);
+CREATE INDEX idx_modules_course ON modules(course_id);
+CREATE INDEX idx_lessons_module ON lessons(module_id);
+CREATE INDEX idx_questions_quiz ON questions(quiz_id);
+CREATE INDEX idx_options_question ON options(question_id);
+CREATE INDEX idx_quiz_attempts_user_quiz ON quiz_attempts(user_id, quiz_id);
+CREATE INDEX idx_payments_user ON payments(user_id);
+CREATE INDEX idx_payments_course ON payments(course_id);
+CREATE INDEX idx_enrollments_course ON enrollments(course_id);*/
+
+SELECT table_name 
+FROM information_schema.tables 
+WHERE table_schema = 'public' 
+ORDER BY table_name;
