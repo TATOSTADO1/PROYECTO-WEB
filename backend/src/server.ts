@@ -3,7 +3,6 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import { pool } from './conexion';
 
-import autenticacionRoutes from './modulos/autenticacion/autenticacion';
 import cursosRoutes from './modulos/cursos/cursos';
 import pagosRoutes from './modulos/pagos/pagos';
 import inscripcionRoutes from './modulos/inscripcion/inscripcion';
@@ -15,6 +14,39 @@ dotenv.config();
 const app = express();
 app.use(cors());
 app.use(express.json());
+
+const servicios = {
+  autenticacion: process.env.AUTH_SERVICE_URL || 'http://localhost:3001',
+  favoritos: process.env.FAVORITES_SERVICE_URL || 'http://localhost:3002',
+  qr: process.env.QR_SERVICE_URL || 'http://localhost:3003',
+};
+
+const reenviarAlServicio = (nombre: string, destino: string, prefijo: string) =>
+  async (req: express.Request, res: express.Response) => {
+    try {
+      const ruta = req.originalUrl.slice(prefijo.length) || '/';
+      const url = new URL(ruta, destino);
+      const metodo = req.method.toUpperCase();
+      const cuerpo = ['GET', 'HEAD'].includes(metodo) ? undefined : JSON.stringify(req.body ?? {});
+      const headers: Record<string, string> = {};
+
+      if (req.get('accept')) headers.accept = req.get('accept')!;
+      if (cuerpo !== undefined) headers['content-type'] = 'application/json';
+
+      const respuesta = await fetch(url, { method: metodo, headers, body: cuerpo });
+      res.status(respuesta.status);
+
+      for (const header of ['content-type', 'content-disposition', 'cache-control']) {
+        const valor = respuesta.headers.get(header);
+        if (valor) res.setHeader(header, valor);
+      }
+
+      res.send(Buffer.from(await respuesta.arrayBuffer()));
+    } catch (error) {
+      console.error(`No se pudo conectar con el servicio de ${nombre}:`, error);
+      res.status(503).json({ error: `El servicio de ${nombre} no está disponible` });
+    }
+  };
 
 // Ruta raíz de diagnóstico
 app.get('/', async (req, res) => {
@@ -31,8 +63,11 @@ app.get('/', async (req, res) => {
   }
 });
 
-// Conexión de los 6 módulos de negocio
-app.use('/api/autenticacion', autenticacionRoutes);
+// La API principal conserva cursos, pagos, inscripciones, quizzes y certificados.
+// Autenticación, favoritos y QR se atienden en procesos Docker independientes.
+app.use('/api/autenticacion', reenviarAlServicio('autenticación', servicios.autenticacion, '/api/autenticacion'));
+app.use('/api/favoritos', reenviarAlServicio('favoritos', servicios.favoritos, '/api/favoritos'));
+app.use('/api/qr', reenviarAlServicio('QR', servicios.qr, '/api/qr'));
 app.use('/api/cursos', cursosRoutes);
 app.use('/api/pagos', pagosRoutes);
 app.use('/api/inscripcion', inscripcionRoutes);

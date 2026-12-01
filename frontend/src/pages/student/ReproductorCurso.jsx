@@ -126,7 +126,7 @@ export default function ReproductorCurso() {
     <div className="container">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
         <div>
-          <Link to="/mis-cursos" style={{ fontSize: '0.9rem', color: '#2563eb', textDecoration: 'none' }}>
+          <Link to="/mis-cursos" style={{ fontSize: '0.9rem', color: 'var(--coffee-600)', textDecoration: 'none' }}>
             ← Volver a Mis Cursos
           </Link>
           <h2 style={{ marginTop: '0.2rem' }}>{curso.title}</h2>
@@ -161,11 +161,11 @@ export default function ReproductorCurso() {
         <div className="card">
           <h3 style={{ marginBottom: '1rem' }}>Contenido del Curso</h3>
           {curso.modulos.length === 0 ? (
-            <p style={{ color: '#64748b' }}>El instructor aún no ha agregado módulos.</p>
+            <p style={{ color: 'var(--coffee-muted)' }}>El instructor aún no ha agregado módulos.</p>
           ) : (
             curso.modulos.map((mod) => (
               <div key={mod.id} style={{ marginBottom: '1.2rem' }}>
-                <h4 style={{ fontSize: '0.95rem', color: '#1e3a8a', marginBottom: '0.5rem' }}>
+                <h4 style={{ fontSize: '0.95rem', color: 'var(--coffee-900)', marginBottom: '0.5rem' }}>
                   {mod.order}. {mod.title}
                 </h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
@@ -183,18 +183,18 @@ export default function ReproductorCurso() {
                           gap: '0.5rem',
                           padding: '0.55rem 0.75rem',
                           borderRadius: '6px',
-                          border: esActiva ? '1px solid #2563eb' : '1px solid #e2e8f0',
-                          background: esActiva ? '#eff6ff' : 'white',
+                          border: esActiva ? '1px solid var(--coffee-600)' : '1px solid var(--coffee-border)',
+                          background: esActiva ? 'var(--coffee-100)' : 'white',
                           cursor: 'pointer',
                           textAlign: 'left',
                           fontSize: '0.9rem',
                         }}
                       >
-                        {estaVista ? <CheckCircle size={16} color="#16a34a" /> : <Circle size={16} color="#94a3b8" />}
+                        {estaVista ? <CheckCircle size={16} color="var(--coffee-600)" /> : <Circle size={16} color="var(--coffee-400)" />}
                         <span style={{ flex: 1 }}>{lec.title}</span>
-                        {lec.type === 'VIDEO' && <Play size={14} color="#64748b" />}
-                        {lec.type === 'TEXTO' && <FileText size={14} color="#64748b" />}
-                        {lec.type === 'QUIZ' && <HelpCircle size={14} color="#2563eb" />}
+                        {lec.type === 'VIDEO' && <Play size={14} color="var(--coffee-muted)" />}
+                        {lec.type === 'TEXTO' && <FileText size={14} color="var(--coffee-muted)" />}
+                        {lec.type === 'QUIZ' && <HelpCircle size={14} color="var(--coffee-600)" />}
                       </button>
                     );
                   })}
@@ -212,14 +212,14 @@ export default function ReproductorCurso() {
             <>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
                 <h3>{leccionActiva.title}</h3>
-                <span style={{ fontSize: '0.8rem', background: '#e2e8f0', padding: '0.2rem 0.6rem', borderRadius: '4px', fontWeight: '600' }}>
+                <span style={{ fontSize: '0.8rem', background: 'var(--coffee-border)', padding: '0.2rem 0.6rem', borderRadius: '4px', fontWeight: '600' }}>
                   {leccionActiva.type}
                 </span>
               </div>
 
               {leccionActiva.type === 'VIDEO' && (
                 <div>
-                  <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden', borderRadius: '8px', background: '#000' }}>
+                  <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden', borderRadius: '8px', background: 'var(--coffee-950)' }}>
                     <iframe
                       src={obtenerUrlEmbed(leccionActiva.content)}
                       title={leccionActiva.title}
@@ -242,7 +242,7 @@ export default function ReproductorCurso() {
 
               {leccionActiva.type === 'TEXTO' && (
                 <div>
-                  <div style={{ whiteSpace: 'pre-line', background: '#f8fafc', padding: '1.2rem', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
+                  <div style={{ whiteSpace: 'pre-line', background: 'var(--coffee-50)', padding: '1.2rem', borderRadius: '6px', border: '1px solid var(--coffee-border)' }}>
                     {leccionActiva.content}
                   </div>
                   <div style={{ marginTop: '1.2rem', textAlign: 'right' }}>
@@ -260,12 +260,12 @@ export default function ReproductorCurso() {
 
               {leccionActiva.type === 'QUIZ' && quiz && (
                 <form onSubmit={enviarQuiz}>
-                  <p style={{ color: '#64748b', marginBottom: '1rem' }}>
+                  <p style={{ color: 'var(--coffee-muted)', marginBottom: '1rem' }}>
                     Puntaje mínimo para aprobar: <strong>{quiz.passing_score}%</strong>
                   </p>
 
                   {quiz.preguntas.map((preg, idx) => (
-                    <div key={preg.id} style={{ marginBottom: '1.2rem', padding: '1rem', background: '#f8fafc', borderRadius: '6px' }}>
+                    <div key={preg.id} style={{ marginBottom: '1.2rem', padding: '1rem', background: 'var(--coffee-50)', borderRadius: '6px' }}>
                       <p style={{ fontWeight: '600', marginBottom: '0.6rem' }}>{idx + 1}. {preg.text}</p>
                       {preg.opciones.map((opt) => (
                         <label key={opt.id} style={{ display: 'block', marginBottom: '0.4rem', cursor: 'pointer' }}>

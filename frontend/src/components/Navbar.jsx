@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { BookOpen, LogOut, Award, LayoutDashboard } from 'lucide-react';
+import { BookOpen, LogOut, Award, Heart, LayoutDashboard } from 'lucide-react';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -38,6 +38,13 @@ export default function Navbar() {
                 Certificados
               </Link>
             </>
+          )}
+
+          {user && (
+            <Link to="/favoritos">
+              <Heart size={16} style={{ verticalAlign: 'middle', marginRight: 4 }} />
+              Favoritos
+            </Link>
           )}
 
           {user && (user.role === 'INSTRUCTOR' || user.role === 'ADMIN') && (

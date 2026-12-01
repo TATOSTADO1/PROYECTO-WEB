@@ -59,7 +59,7 @@ export default function PanelInstructor() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
           <h1>Panel del Instructor</h1>
-          <p style={{ color: '#64748b' }}>Administra tus cursos, supervisa el avance de tus alumnos y valida tus ventas.</p>
+          <p style={{ color: 'var(--coffee-muted)' }}>Administra tus cursos, supervisa el avance de tus alumnos y valida tus ventas.</p>
         </div>
         <Link to="/instructor/nuevo-curso" className="btn btn-primary">
           <PlusCircle size={18} /> Crear Nuevo Curso
@@ -72,7 +72,7 @@ export default function PanelInstructor() {
       {/* Tarjetas de métricas */}
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
         <div className="card">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#16a34a' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: 'var(--coffee-600)' }}>
             <DollarSign size={24} />
             <span style={{ fontWeight: '600' }}>Ingresos Validados</span>
           </div>
@@ -82,7 +82,7 @@ export default function PanelInstructor() {
         </div>
 
         <div className="card">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#2563eb' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: 'var(--coffee-600)' }}>
             <Users size={24} />
             <span style={{ fontWeight: '600' }}>Alumnos Inscritos</span>
           </div>
@@ -90,7 +90,7 @@ export default function PanelInstructor() {
         </div>
 
         <div className="card">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#1e3a8a' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: 'var(--coffee-900)' }}>
             <BookOpen size={24} />
             <span style={{ fontWeight: '600' }}>Cursos Publicados</span>
           </div>
@@ -110,8 +110,8 @@ export default function PanelInstructor() {
             <div key={curso.id} className="card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <h3>{curso.title}</h3>
-                <p style={{ color: '#16a34a', fontWeight: '700', margin: '0.3rem 0' }}>${Number(curso.price).toFixed(2)}</p>
-                <p style={{ fontSize: '0.9rem', color: '#475569' }}>{curso.description}</p>
+                <p style={{ color: 'var(--coffee-600)', fontWeight: '700', margin: '0.3rem 0' }}>${Number(curso.price).toFixed(2)}</p>
+                <p style={{ fontSize: '0.9rem', color: 'var(--coffee-700)' }}>{curso.description}</p>
               </div>
               <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1.2rem' }}>
                 <Link to={`/instructor/curso/${curso.id}`} className="btn btn-primary" style={{ flex: 1 }}>
@@ -157,8 +157,8 @@ export default function PanelInstructor() {
                         borderRadius: '4px',
                         fontSize: '0.8rem',
                         fontWeight: '700',
-                        backgroundColor: v.status === 'PAGADO' ? '#dcfce7' : '#fef08a',
-                        color: v.status === 'PAGADO' ? '#166534' : '#854d0e',
+                        backgroundColor: v.status === 'PAGADO' ? 'var(--coffee-100)' : 'var(--coffee-200)',
+                        color: v.status === 'PAGADO' ? 'var(--coffee-900)' : 'var(--coffee-800)',
                       }}
                     >
                       {v.status}
@@ -174,7 +174,7 @@ export default function PanelInstructor() {
                         <CheckCircle size={14} /> Aprobar Pago
                       </button>
                     ) : (
-                      <span style={{ color: '#64748b', fontSize: '0.85rem' }}>Confirmado</span>
+                      <span style={{ color: 'var(--coffee-muted)', fontSize: '0.85rem' }}>Confirmado</span>
                     )}
                   </td>
                 </tr>

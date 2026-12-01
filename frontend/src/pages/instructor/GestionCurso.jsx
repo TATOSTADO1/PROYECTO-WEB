@@ -316,7 +316,7 @@ export default function GestionCurso() {
     return (
       <div className="container">
         <div className="card form-card" style={{ maxWidth: '600px' }}>
-          <Link to="/instructor" style={{ fontSize: '0.9rem', color: '#2563eb', textDecoration: 'none' }}>
+          <Link to="/instructor" style={{ fontSize: '0.9rem', color: 'var(--coffee-600)', textDecoration: 'none' }}>
             ← Volver al Panel
           </Link>
           <h2 style={{ margin: '0.6rem 0 1rem' }}>Crear Nuevo Curso</h2>
@@ -347,7 +347,7 @@ export default function GestionCurso() {
   // Vista 2: Gestión de módulos, lecciones y quizzes del curso creado
   return (
     <div className="container">
-      <Link to="/instructor" style={{ fontSize: '0.9rem', color: '#2563eb', textDecoration: 'none' }}>
+      <Link to="/instructor" style={{ fontSize: '0.9rem', color: 'var(--coffee-600)', textDecoration: 'none' }}>
         ← Volver al Panel del Instructor
       </Link>
       <h1 style={{ marginTop: '0.4rem' }}>Gestionar Temario: {curso?.title}</h1>
@@ -382,7 +382,7 @@ export default function GestionCurso() {
         <div className="card">
           <h3>2. Agregar Lección</h3>
           {curso?.modulos?.length === 0 ? (
-            <p style={{ color: '#64748b', marginTop: '0.8rem' }}>Primero crea un módulo para poder añadir lecciones.</p>
+            <p style={{ color: 'var(--coffee-muted)', marginTop: '0.8rem' }}>Primero crea un módulo para poder añadir lecciones.</p>
           ) : (
             <form onSubmit={handleCrearLeccion} style={{ marginTop: '1rem' }}>
               <div className="form-group">
@@ -408,8 +408,8 @@ export default function GestionCurso() {
               {lecType !== 'QUIZ' && (
                 <div className="form-group">
                   {lecType === 'VIDEO' && (
-                    <div style={{ background: '#f1f5f9', padding: '0.75rem', borderRadius: '6px', marginBottom: '0.8rem' }}>
-                      <label style={{ fontSize: '0.85rem', color: '#1e3a8a' }}>
+                    <div style={{ background: 'var(--coffee-100)', padding: '0.75rem', borderRadius: '6px', marginBottom: '0.8rem' }}>
+                      <label style={{ fontSize: '0.85rem', color: 'var(--coffee-900)' }}>
                         Buscar video directamente en YouTube:
                       </label>
                       <div style={{ display: 'flex', gap: '0.4rem', marginTop: '0.3rem' }}>
@@ -448,7 +448,7 @@ export default function GestionCurso() {
                                 background: 'white',
                                 padding: '0.4rem',
                                 borderRadius: '6px',
-                                border: '1px solid #cbd5e1',
+                                border: '1px solid var(--coffee-200)',
                                 cursor: 'pointer',
                               }}
                             >
@@ -461,7 +461,7 @@ export default function GestionCurso() {
                                 <p style={{ fontSize: '0.82rem', fontWeight: '600', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                                   {vid.titulo}
                                 </p>
-                                <span style={{ fontSize: '0.75rem', color: '#64748b' }}>{vid.canal}</span>
+                                <span style={{ fontSize: '0.75rem', color: 'var(--coffee-muted)' }}>{vid.canal}</span>
                               </div>
                             </div>
                           ))}
@@ -486,7 +486,7 @@ export default function GestionCurso() {
 
       {/* Bloque 3: Configurador dinámico de Quiz */}
       {quizLessonId && (
-        <div className="card" style={{ marginTop: '1.5rem', border: '2px solid #2563eb' }}>
+        <div className="card" style={{ marginTop: '1.5rem', border: '2px solid var(--coffee-600)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
             <h3>3. Configurar Examen (Lección #{quizLessonId})</h3>
             <button type="button" onClick={() => setQuizLessonId('')} className="btn btn-danger" style={{ padding: '0.35rem 0.7rem', fontSize: '0.85rem' }}>
@@ -520,13 +520,13 @@ export default function GestionCurso() {
                 style={{
                   marginTop: '1rem',
                   padding: '1rem',
-                  backgroundColor: '#f8fafc',
-                  border: '1px solid #cbd5e1',
+                  backgroundColor: 'var(--coffee-50)',
+                  border: '1px solid var(--coffee-200)',
                   borderRadius: '8px',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.6rem' }}>
-                  <strong style={{ color: '#1e3a8a' }}>Pregunta {qIndex + 1}</strong>
+                  <strong style={{ color: 'var(--coffee-900)' }}>Pregunta {qIndex + 1}</strong>
                   {preguntas.length > 1 && (
                     <button
                       type="button"
@@ -549,7 +549,7 @@ export default function GestionCurso() {
                   />
                 </div>
 
-                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', marginBottom: '0.4rem', color: '#475569' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: '600', marginBottom: '0.4rem', color: 'var(--coffee-700)' }}>
                   Opciones (marca el círculo de la respuesta correcta):
                 </label>
 
@@ -580,8 +580,8 @@ export default function GestionCurso() {
                         flex: 1,
                         padding: '0.5rem',
                         borderRadius: '6px',
-                        border: opt.is_correct ? '1.5px solid #16a34a' : '1px solid #cbd5e1',
-                        backgroundColor: opt.is_correct ? '#f0fdf4' : 'white',
+                        border: opt.is_correct ? '1.5px solid var(--coffee-600)' : '1px solid var(--coffee-200)',
+                        backgroundColor: opt.is_correct ? 'var(--coffee-50)' : 'white',
                       }}
                       required
                     />
@@ -628,7 +628,7 @@ export default function GestionCurso() {
         <h3>Temario del Curso (Editar / Eliminar)</h3>
 
         {curso?.modulos?.length === 0 ? (
-          <p style={{ color: '#64748b', marginTop: '0.8rem' }}>Aún no hay módulos creados en este curso.</p>
+          <p style={{ color: 'var(--coffee-muted)', marginTop: '0.8rem' }}>Aún no hay módulos creados en este curso.</p>
         ) : (
           curso?.modulos?.map((m) => (
             <div
@@ -636,9 +636,9 @@ export default function GestionCurso() {
               style={{
                 marginTop: '1.2rem',
                 padding: '1rem',
-                border: '1px solid #cbd5e1',
+                border: '1px solid var(--coffee-200)',
                 borderRadius: '8px',
-                backgroundColor: '#f8fafc',
+                backgroundColor: 'var(--coffee-50)',
               }}
             >
               {/* Cabecera del Módulo o Formulario de Edición */}
@@ -649,14 +649,14 @@ export default function GestionCurso() {
                     min="1"
                     value={moduloEditando.order}
                     onChange={(e) => setModuloEditando({ ...moduloEditando, order: e.target.value })}
-                    style={{ width: '75px', padding: '0.45rem', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+                    style={{ width: '75px', padding: '0.45rem', borderRadius: '6px', border: '1px solid var(--coffee-200)' }}
                     required
                   />
                   <input
                     type="text"
                     value={moduloEditando.title}
                     onChange={(e) => setModuloEditando({ ...moduloEditando, title: e.target.value })}
-                    style={{ flex: 1, minWidth: '200px', padding: '0.45rem', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+                    style={{ flex: 1, minWidth: '200px', padding: '0.45rem', borderRadius: '6px', border: '1px solid var(--coffee-200)' }}
                     required
                   />
                   <button type="submit" className="btn btn-success">
@@ -668,7 +668,7 @@ export default function GestionCurso() {
                 </form>
               ) : (
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  <strong style={{ fontSize: '1.05rem', color: '#1e3a8a' }}>
+                  <strong style={{ fontSize: '1.05rem', color: 'var(--coffee-900)' }}>
                     {m.order}. {m.title}
                   </strong>
                   <div style={{ display: 'flex', gap: '0.4rem' }}>
@@ -693,7 +693,7 @@ export default function GestionCurso() {
               {/* Lista de Lecciones del Módulo */}
               <div style={{ marginTop: '0.8rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                 {m.lecciones.length === 0 ? (
-                  <p style={{ fontSize: '0.85rem', color: '#64748b', marginLeft: '0.5rem' }}>Sin lecciones en este módulo.</p>
+                  <p style={{ fontSize: '0.85rem', color: 'var(--coffee-muted)', marginLeft: '0.5rem' }}>Sin lecciones en este módulo.</p>
                 ) : (
                   m.lecciones.map((l) => (
                     <div
@@ -702,7 +702,7 @@ export default function GestionCurso() {
                         background: 'white',
                         padding: '0.65rem 0.85rem',
                         borderRadius: '6px',
-                        border: '1px solid #e2e8f0',
+                        border: '1px solid var(--coffee-border)',
                       }}
                     >
                       {leccionEditando?.id === l.id ? (
@@ -713,20 +713,20 @@ export default function GestionCurso() {
                               min="1"
                               value={leccionEditando.order}
                               onChange={(e) => setLeccionEditando({ ...leccionEditando, order: e.target.value })}
-                              style={{ width: '70px', padding: '0.4rem', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+                              style={{ width: '70px', padding: '0.4rem', borderRadius: '6px', border: '1px solid var(--coffee-200)' }}
                               required
                             />
                             <input
                               type="text"
                               value={leccionEditando.title}
                               onChange={(e) => setLeccionEditando({ ...leccionEditando, title: e.target.value })}
-                              style={{ flex: 1, minWidth: '180px', padding: '0.4rem', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+                              style={{ flex: 1, minWidth: '180px', padding: '0.4rem', borderRadius: '6px', border: '1px solid var(--coffee-200)' }}
                               required
                             />
                             <select
                               value={leccionEditando.type}
                               onChange={(e) => setLeccionEditando({ ...leccionEditando, type: e.target.value })}
-                              style={{ padding: '0.4rem', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+                              style={{ padding: '0.4rem', borderRadius: '6px', border: '1px solid var(--coffee-200)' }}
                             >
                               <option value="VIDEO">VIDEO</option>
                               <option value="TEXTO">TEXTO</option>
@@ -740,7 +740,7 @@ export default function GestionCurso() {
                                 rows="2"
                                 value={leccionEditando.content}
                                 onChange={(e) => setLeccionEditando({ ...leccionEditando, content: e.target.value })}
-                                style={{ width: '100%', padding: '0.4rem', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+                                style={{ width: '100%', padding: '0.4rem', borderRadius: '6px', border: '1px solid var(--coffee-200)' }}
                                 required
                               />
                             </div>
@@ -765,12 +765,12 @@ export default function GestionCurso() {
                           <div>
                             <span>
                               {l.order}. {l.title}{' '}
-                              <span style={{ fontSize: '0.75rem', background: '#e2e8f0', padding: '0.15rem 0.45rem', borderRadius: '4px', fontWeight: '600' }}>
+                              <span style={{ fontSize: '0.75rem', background: 'var(--coffee-border)', padding: '0.15rem 0.45rem', borderRadius: '4px', fontWeight: '600' }}>
                                 {l.type}
                               </span>
                             </span>
                             {l.type !== 'QUIZ' && (
-                              <p style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '0.2rem', wordBreak: 'break-all' }}>
+                              <p style={{ fontSize: '0.8rem', color: 'var(--coffee-muted)', marginTop: '0.2rem', wordBreak: 'break-all' }}>
                                 {l.content}
                               </p>
                             )}

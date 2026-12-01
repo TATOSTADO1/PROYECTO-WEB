@@ -29,7 +29,7 @@ export default function MisCursos() {
   return (
     <div className="container">
       <h1>Mis Cursos Inscritos</h1>
-      <p style={{ color: '#64748b', marginTop: '0.3rem' }}>
+      <p style={{ color: 'var(--coffee-muted)', marginTop: '0.3rem' }}>
         Continúa tu aprendizaje y completa el 100% de las lecciones para obtener tu certificado.
       </p>
 
@@ -47,9 +47,9 @@ export default function MisCursos() {
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', gap: '0.5rem' }}>
                   <h3>{item.title}</h3>
-                  {item.completed && <CheckCircle size={20} color="#16a34a" title="Curso completado" />}
+                  {item.completed && <CheckCircle size={20} color="var(--coffee-600)" title="Curso completado" />}
                 </div>
-                <p style={{ fontSize: '0.85rem', color: '#64748b', margin: '0.4rem 0 0.8rem', display: 'flex', alignItems: 'center', gap: 4 }}>
+                <p style={{ fontSize: '0.85rem', color: 'var(--coffee-muted)', margin: '0.4rem 0 0.8rem', display: 'flex', alignItems: 'center', gap: 4 }}>
                   <User size={14} /> Instructor: {item.instructor_name}
                 </p>
 

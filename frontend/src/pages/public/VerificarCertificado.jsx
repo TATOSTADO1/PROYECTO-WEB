@@ -37,7 +37,7 @@ export default function VerificarCertificado() {
     <div className="container">
       <div className="card" style={{ maxWidth: '600px', margin: '1rem auto' }}>
         <h2>Verificación Pública de Certificados</h2>
-        <p style={{ color: '#64748b', margin: '0.4rem 0 1.2rem' }}>
+        <p style={{ color: 'var(--coffee-muted)', margin: '0.4rem 0 1.2rem' }}>
           Ingresa el folio único del certificado (ej. CERT-2026-A1B2C3) para comprobar su autenticidad.
         </p>
 
@@ -47,7 +47,7 @@ export default function VerificarCertificado() {
             value={inputCodigo}
             onChange={(e) => setInputCodigo(e.target.value)}
             placeholder="CERT-2026-XXXXXX"
-            style={{ flex: 1, padding: '0.6rem', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+            style={{ flex: 1, padding: '0.6rem', borderRadius: '6px', border: '1px solid var(--coffee-200)' }}
             required
           />
           <button type="submit" className="btn btn-primary">
@@ -88,13 +88,13 @@ export default function VerificarCertificado() {
 
             <div style={{ textAlign: 'center', background: 'white', padding: '0.5rem', borderRadius: '8px' }}>
               <img
-                src={`https://quickchart.io/qr?size=120&margin=1&text=${encodeURIComponent(
+                src={`${api.defaults.baseURL}/qr/qr?size=120&margin=1&text=${encodeURIComponent(
                   `${window.location.origin}/verificar/${resultado.code}`
                 )}`}
                 alt={`QR ${resultado.code}`}
                 style={{ width: '110px', height: '110px', display: 'block' }}
               />
-              <span style={{ fontSize: '0.72rem', color: '#475569' }}>Enlace directo</span>
+              <span style={{ fontSize: '0.72rem', color: 'var(--coffee-700)' }}>Enlace directo</span>
             </div>
           </div>
         )}

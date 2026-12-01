@@ -20,7 +20,7 @@ export default function MisCertificados() {
   return (
     <div className="container">
       <h1>Mis Certificados Obtenidos</h1>
-      <p style={{ color: '#64748b', marginTop: '0.3rem' }}>
+      <p style={{ color: 'var(--coffee-muted)', marginTop: '0.3rem' }}>
         Descarga tus diplomas en PDF o comparte el folio único para su validación pública.
       </p>
 
@@ -32,7 +32,7 @@ export default function MisCertificados() {
         <div className="grid">
           {certificados.map((cert) => (
             <div key={cert.id} className="card">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: '#1e3a8a', marginBottom: '0.6rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: 'var(--coffee-900)', marginBottom: '0.6rem' }}>
                 <Award size={26} />
                 <h3>{cert.curso_titulo}</h3>
               </div>
@@ -41,12 +41,12 @@ export default function MisCertificados() {
               <p style={{ fontSize: '0.9rem' }}><strong>Fecha de emisión:</strong> {new Date(cert.issued_at).toLocaleDateString('es-MX')}</p>
               <p style={{ fontSize: '0.9rem', marginTop: '0.4rem' }}>
                 <strong>Folio:</strong>{' '}
-                <code style={{ background: '#f1f5f9', padding: '0.2rem 0.5rem', borderRadius: '4px' }}>{cert.code}</code>
+                <code style={{ background: 'var(--coffee-100)', padding: '0.2rem 0.5rem', borderRadius: '4px' }}>{cert.code}</code>
               </p>
 
               <div style={{ display: 'flex', gap: '0.6rem', marginTop: '1.2rem', flexWrap: 'wrap' }}>
                 <a
-                  href={`http://localhost:3000/api/certificados/descargar/${cert.code}`}
+                  href={`${api.defaults.baseURL}/certificados/descargar/${cert.code}`}
                   target="_blank"
                   rel="noreferrer"
                   className="btn btn-primary"
@@ -55,7 +55,7 @@ export default function MisCertificados() {
                 <Link
   to={`/verificar/${cert.code}`}
   className="btn"
-  style={{ color: '#1e3a8a', border: '1px solid #2563eb', backgroundColor: '#eff6ff' }}
+  style={{ color: 'var(--coffee-900)', border: '1px solid var(--coffee-600)', backgroundColor: 'var(--coffee-100)' }}
 >
   <ExternalLink size={16} /> Validar Folio
 </Link>
@@ -66,4 +66,4 @@ export default function MisCertificados() {
       )}
     </div>
   );
-}   
+}

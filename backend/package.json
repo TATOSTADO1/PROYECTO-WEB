@@ -4,6 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "start": "tsx src/server.ts",
+    "start:auth": "tsx services/autenticacion/server.ts",
+    "start:favorites": "tsx services/favoritos/server.ts",
+    "start:qr": "tsx services/qr/server.ts",
     "test": "echo \"Error: no test specified\" && exit 1",
     "postinstall": "prisma skills sync || exit 0"
   },

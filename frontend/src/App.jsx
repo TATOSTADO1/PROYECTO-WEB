@@ -12,6 +12,7 @@ import VerificarCertificado from './pages/public/VerificarCertificado';
 import MisCursos from './pages/student/MisCursos';
 import ReproductorCurso from './pages/student/ReproductorCurso';
 import MisCertificados from './pages/student/MisCertificados';
+import Favoritos from './pages/student/Favoritos';
 
 // Vistas de instructor
 import PanelInstructor from './pages/instructor/PanelInstructor';
@@ -51,6 +52,14 @@ export default function App() {
           element={
             <ProtectedRoute allowedRoles={['ALUMNO']}>
               <MisCertificados />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/favoritos"
+          element={
+            <ProtectedRoute>
+              <Favoritos />
             </ProtectedRoute>
           }
         />

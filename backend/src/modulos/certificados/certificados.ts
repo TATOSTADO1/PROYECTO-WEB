@@ -95,12 +95,14 @@ router.get('/descargar/:codigo', async (req, res) => {
     // Construir URL dinámica (funciona tanto en local como detrás de Nginx en Docker)
     const host = req.headers['x-forwarded-host'] || req.get('host') || 'localhost:5173';
     const frontendHost = String(host).replace(':3000', ':5173');
-    const urlValidacion = `${req.protocol}://${frontendHost}/verificar/${datos.code}`;
+    const frontendBaseUrl = (process.env.FRONTEND_PUBLIC_URL || `${req.protocol}://${frontendHost}`).replace(/\/$/, '');
+    const urlValidacion = `${frontendBaseUrl}/verificar/${datos.code}`;
 
-    // Obtener imagen QR desde la API externa de QuickChart
+    // Solicitar la imagen QR al microservicio para certificados.
     let qrBuffer: Buffer | null = null;
     try {
-      const qrApiUrl = `https://quickchart.io/qr?size=160&margin=1&text=${encodeURIComponent(urlValidacion)}`;
+      const qrServiceUrl = process.env.QR_SERVICE_URL || 'http://localhost:3003';
+      const qrApiUrl = `${qrServiceUrl}/qr?size=160&margin=1&text=${encodeURIComponent(urlValidacion)}`;
       const qrRes = await fetch(qrApiUrl);
       if (qrRes.ok) {
         const arrayBuffer = await qrRes.arrayBuffer();

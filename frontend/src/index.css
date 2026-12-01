@@ -1,3 +1,22 @@
+:root {
+  color-scheme: light;
+  --coffee-950: #2f1e16;
+  --coffee-900: #40281f;
+  --coffee-800: #55382b;
+  --coffee-700: #6f4e37;
+  --coffee-600: #8b5e3c;
+  --coffee-500: #a47148;
+  --coffee-400: #a89989;
+  --coffee-300: #c8a27a;
+  --coffee-200: #ddc6aa;
+  --coffee-100: #f3eadf;
+  --coffee-50: #faf7f2;
+  --coffee-border: #e7dccf;
+  --coffee-text: #33261f;
+  --coffee-muted: #796b60;
+  --white: #ffffff;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,9 +25,13 @@
 }
 
 body {
-  background-color: #f8fafc;
-  color: #1e293b;
+  background-color: var(--coffee-50);
+  color: var(--coffee-text);
   line-height: 1.5;
+}
+
+a {
+  color: var(--coffee-700);
 }
 
 .container {
@@ -17,12 +40,12 @@ body {
   padding: 2rem 1rem;
 }
 
-/* Navbar */
+/* Navegación */
 .navbar {
-  background-color: #1e3a8a;
-  color: white;
+  background-color: var(--coffee-900);
+  color: var(--white);
   padding: 0.9rem 1rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 4px rgba(64, 40, 31, 0.14);
 }
 
 .nav-container {
@@ -39,7 +62,7 @@ body {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: white;
+  color: var(--white);
   text-decoration: none;
   font-weight: 700;
   font-size: 1.2rem;
@@ -53,13 +76,13 @@ body {
 }
 
 .nav-links a {
-  color: #e2e8f0;
+  color: var(--coffee-100);
   text-decoration: none;
   font-size: 0.95rem;
 }
 
 .nav-links a:hover {
-  color: white;
+  color: var(--white);
 }
 
 .nav-user {
@@ -91,31 +114,41 @@ body {
 }
 
 .btn-primary {
-  background-color: #2563eb;
-  color: white !important;
+  background-color: var(--coffee-600);
+  color: var(--white) !important;
 }
 
 .btn-primary:hover {
-  background-color: #1d4ed8;
+  background-color: var(--coffee-800);
 }
 
 .btn-success {
-  background-color: #16a34a;
-  color: white;
+  background-color: var(--coffee-700);
+  color: var(--white);
 }
 
 .btn-outline {
-  border: 1px solid #93c5fd;
-  color: white !important;
+  border: 1px solid var(--coffee-300);
+  background-color: var(--coffee-50);
+  color: var(--coffee-900) !important;
+}
+
+.btn-outline:hover {
+  background-color: var(--coffee-100);
 }
 
 .btn-danger {
-  background-color: #dc2626;
-  color: white;
+  background-color: var(--coffee-800);
+  color: var(--white);
   padding: 0.4rem 0.6rem;
 }
 
-/* Tarjetas y Grid */
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* Tarjetas y cuadrículas */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -124,11 +157,11 @@ body {
 }
 
 .card {
-  background: white;
+  background: var(--white);
   border-radius: 8px;
   padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(64, 40, 31, 0.1);
+  border: 1px solid var(--coffee-border);
 }
 
 /* Formularios */
@@ -153,34 +186,45 @@ body {
 .form-group textarea {
   width: 100%;
   padding: 0.6rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--coffee-200);
   border-radius: 6px;
+  background-color: var(--white);
+  color: var(--coffee-text);
   font-size: 0.95rem;
 }
 
-.alert-error {
-  background-color: #fee2e2;
-  color: #991b1b;
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: 2px solid var(--coffee-300);
+  outline-offset: 1px;
+}
+
+.alert-error,
+.alert-success {
   padding: 0.75rem;
   border-radius: 6px;
   margin-bottom: 1rem;
   font-size: 0.9rem;
 }
 
+.alert-error {
+  background-color: var(--coffee-50);
+  color: var(--coffee-950);
+  border-left: 4px solid var(--coffee-800);
+}
+
 .alert-success {
-  background-color: #dcfce7;
-  color: #166534;
-  padding: 0.75rem;
-  border-radius: 6px;
-  margin-bottom: 1rem;
-  font-size: 0.9rem;
+  background-color: var(--coffee-100);
+  color: var(--coffee-900);
+  border-left: 4px solid var(--coffee-600);
 }
 
 /* Barra de progreso */
 .progress-bar {
   width: 100%;
   height: 10px;
-  background-color: #e2e8f0;
+  background-color: var(--coffee-200);
   border-radius: 999px;
   overflow: hidden;
   margin: 0.6rem 0;
@@ -188,7 +232,7 @@ body {
 
 .progress-fill {
   height: 100%;
-  background-color: #16a34a;
+  background-color: var(--coffee-600);
   transition: width 0.3s ease;
 }
 
@@ -196,17 +240,18 @@ body {
 table {
   width: 100%;
   border-collapse: collapse;
-  background: white;
+  background: var(--white);
   margin-top: 1rem;
 }
 
-th, td {
+th,
+td {
   padding: 0.75rem 1rem;
   text-align: left;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--coffee-border);
 }
 
 th {
-  background-color: #f1f5f9;
+  background-color: var(--coffee-100);
   font-weight: 600;
 }
